@@ -1,0 +1,12 @@
+<div class="navbarContainer">
+  @for (navItem of navItems; track $index) {
+    <div class="navItem">
+      <span>
+        @for (key of navItem.key; track $index) {
+          <kbd>{{navItem.key[$index]}}</kbd>
+        }
+        {{navItem.hint}}
+      </span>
+    </div>
+  }
+</div>

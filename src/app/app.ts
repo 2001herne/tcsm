@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import {BootScreen} from './Component/boot-screen/boot-screen';
 
 @Component({
   selector: 'app-root',

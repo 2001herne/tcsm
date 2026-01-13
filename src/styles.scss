@@ -1,1 +1,22 @@
 /* You can add global styles to this file, and also import other style files */
+body {
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --colour-background: black;
+  --colour-text: red;
+  --colour-acccent: blue;
+}
+
+@import url("fonts/inter/700.css");
+@import url("fonts/inter/400.css");
+@import url("fonts/inconsolata/500.css");
+
+@font-face {
+  font-family: "NFS";
+  src: url("fonts/NerdFontsSymbolsOnly/SymbolsNerdFontMono-Regular.ttf") format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}

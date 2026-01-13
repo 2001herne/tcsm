@@ -1,0 +1,117 @@
+$chevron-width: 2rem;
+
+@property --wavepeak {
+  syntax: "<number>";
+  initial-value: 0;
+  inherits: true;
+}
+
+@property --wavemix {
+  syntax: "<number>";
+  initial-value: 0;
+  inherits: true;
+}
+
+@keyframes wave {
+  from {
+    --wavepeak: 0;
+    --wavemix: 0;
+  }
+
+  15% {
+    --wavemix: 1;
+  }
+
+  35% {
+    --wavemix: 1;
+  }
+
+  50% {
+    --wavemix: 0;
+    --wavepeak: 1;
+  }
+}
+
+.logo {
+  display: block;
+  height: 100%;
+}
+
+.container {
+  display: flex;
+  flex-direction: row;
+  height: 80px;
+}
+
+.breadcrumbContainer {
+  display: flex;
+  flex-direction: row;
+  flex-grow: 1;
+  container-type: size;
+  align-items: center;
+  clip-path: border-box;
+}
+
+.breadcrumb {
+  color: gray;
+  font-family: Inter;
+  font-weight: bold;
+  height: 100%;
+  .breadcrumbBorder {
+    height: 100%;
+    background-image: linear-gradient(90deg, black, red);
+    .breadcrumbContent {
+      &.destructive {
+        --wavepeak: 0;
+        --wavemix: 0;
+        background-image: linear-gradient(90deg in hsl, darkred 0%, color-mix(in oklab, red calc(100% * var(--wavemix)), darkred) calc(100% * var(--wavepeak)), darkred 100%);
+        animation: 6s linear 0s infinite wave;
+      }
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+      display: flex;
+      height: 100%;
+      flex-direction: column;
+      justify-content: center;
+      background-color: black;
+      span {
+        margin: auto 0 auto 0;
+        font-size: 50cqh;
+      }
+    }
+  }
+  &:not(.firstCrumb) {
+    .breadcrumbBorder {
+      .breadcrumbContent {
+        padding-left: 0.5rem + $chevron-width;
+      }
+      margin-left: -$chevron-width;
+    }
+  }
+  &:not(.lastCrumb) {
+    filter: drop-shadow(0.5rem 0 0.5rem red);
+    .breadcrumbBorder {
+      clip-path: polygon(
+          0 0,
+          calc(100% - $chevron-width) 0%,
+          100% 50%,
+          calc(100% - $chevron-width) 100%,
+          0 100%
+      );
+      .breadcrumbContent {
+        padding-right: 0.5rem + calc($chevron-width / 2);
+        clip-path: polygon(
+            0 0,
+            calc(100% - $chevron-width) 0%,
+            100% 50%,
+            calc(100% - $chevron-width) 100%,
+            0 100%
+        );
+        margin-right: 2px;
+      }
+    }
+  }
+  &.lastCrumb{
+    flex-grow: 1;
+  }
+}

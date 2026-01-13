@@ -1,0 +1,26 @@
+:host {
+  height: 40px;
+  color: gray;
+}
+
+.navbarContainer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  height: 100%;
+  align-items: center;
+}
+
+span {
+  font-family: Inter;
+}
+
+kbd {
+  display: inline-block;
+  padding: 0.2em .4em;
+  border: 0.1em solid gray;
+  border-radius: 0.5em;
+  margin: 0.1em
+}
+
+

@@ -1,0 +1,40 @@
+<div class="mappingList">
+  @for (button of ValidButtonNames; track $index) {
+    @if ($index >= selectStart && $index <= selectEnd) {
+      @if (! $first) {
+        <div class="separator"></div>
+      }
+      <div [class]="'mappingTileContentContainer'" [class.selected]="selected == $index">
+        <div class="keyContainer" [style.width]="computedWidth">
+          <kbd class="mappingName" #key>{{button}}</kbd>
+        </div>
+        <svg viewBox="0 0 50 100">
+          <path d="M 0 0 L 50 50 L 0 100 L 0 0" fill="red"/>
+        </svg>
+        <div class="mappingOutput">
+          <div #mappingOutput >
+            @if (!profile.getMapping(button)) {
+              <div class="keyContainer">
+                <kbd class="mappingName">{{button}}</kbd>
+              </div>
+            } @else {
+              <div class="keyContainer">
+                @for (sequenceElement of profile.getMapping(button); track $index) {
+                  @for (key of sequenceElement.mapping; track $index) {
+                    <kbd class="mappingName">{{key}}</kbd>
+                  }
+                  @if (!$last) {
+                    <div class="delayDisplay">
+                      <span class="symbol">󰥔</span>
+                      <span>{{sequenceElement.delayMs}}</span>
+                    </div>
+                  }
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  }
+</div>

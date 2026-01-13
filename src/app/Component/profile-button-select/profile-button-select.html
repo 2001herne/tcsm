@@ -1,0 +1,12 @@
+<div class="mappingList">
+  @for (button of ValidButtonNames; track $index) {
+    @if ($index >= selectStart && $index <= selectEnd) {
+      @if (! $first) {
+        <div class="separator"></div>
+      }
+      <div [class]="'mappingTileContentContainer'" [class.selected]="selected == $index">
+        <kbd class="mappingName">{{button}}</kbd>
+      </div>
+    }
+  }
+</div>

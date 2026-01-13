@@ -1,0 +1,110 @@
+:host {
+  height: 100%;
+  overflow: hidden;
+}
+
+.separator  {
+  width: 80%;
+  height: 1px;
+  background-color: red;
+  box-shadow: 0 0 0.5rem 0.1rem red;
+  margin: 0.5rem auto;
+}
+
+.mappingTileContentContainer {
+  color: gray;
+  height: calc(60px - 1rem);
+  --border_width: 1px;
+  --border_extent: 1rem;
+  margin: .5rem;
+  padding: .5rem 0;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  container-type: size;
+  clip-path: polygon(
+      0 0,
+      var(--border_extent) 0,
+      var(--border_extent) var(--border_width),
+      calc(100% - var(--border_extent)) var(--border_width),
+      calc(100% - var(--border_extent)) 0,
+      100% 0,
+      100% var(--border_extent),
+      calc(100% - var(--border_width)) var(--border_extent),
+      calc(100% - var(--border_width)) calc(100% - var(--border_extent)),
+      100% calc(100% - var(--border_extent)),
+      100% 100%,
+      calc(100% - var(--border_extent)) 100%,
+      calc(100% - var(--border_extent)) calc(100% - var(--border_width)),
+      var(--border_extent) calc(100% - var(--border_width)),
+      var(--border_extent) 100%,
+      0% 100%,
+      0% calc(100% - var(--border_extent)),
+      var(--border_width) calc(100% - var(--border_extent)),
+      var(--border_width) var(--border_extent),
+      0% var(--border_extent)
+  );
+  border: var(--border_width) solid color-mix(in oklch, black 50%, red);
+  &.selected {
+    border: var(--border_width) solid red;
+  }
+  svg {
+    overflow: visible;
+    height: 100%;
+  }
+  .mappingName {
+    height: 80cqh;
+    font-family: Inter;
+  }
+  .keyContainer {
+    display: flex;
+    justify-content: center;
+  }
+  .mappingOutput {
+    flex-grow: 1;
+    margin-left: 1rem;
+    margin-right: 0.5rem;
+    display: flex;
+    justify-content: right;
+    & > div {
+      display: flex;
+      justify-content: left;
+      overflow: clip;
+      max-width: 75vw;
+    }
+  }
+}
+
+kbd {
+  display: inline-block;
+  padding: 0.2em .4em;
+  border: 0.1em solid gray;
+  border-radius: 0.5em;
+  margin: 0.1em;
+}
+
+.delayDisplay {
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+  .symbol {
+    font-family: "NFS";
+    text-align: center;
+  }
+  padding: 0 0.5rem;
+}
+
+.OverflowClassFade {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 10%;
+    height: 100%;
+    background-image: linear-gradient(to right, transparent, black);
+  }
+}

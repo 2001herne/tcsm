@@ -1,0 +1,21 @@
+:host {
+  color: gray;
+  font-family: Inconsolata;
+  font-weight: 500;
+  height: 40px;
+  container-type: size;
+  display: flex;
+  justify-content: space-evenly;
+}
+
+span {
+  white-space: pre;
+  font-size: 90cqh;
+  border-bottom: 1px solid color-mix(in oklch, black 60%, red);
+}
+
+span.active {
+  border-bottom-color: red;
+}
+
+

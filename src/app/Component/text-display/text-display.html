@@ -1,0 +1,7 @@
+@for (char of textTrimmed; track $index) {
+  @if ($index == nextIndex) {
+    <span class="active">{{char}}</span>
+  } @else {
+    <span>{{char}}</span>
+  }
+}

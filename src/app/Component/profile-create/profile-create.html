@@ -1,0 +1,5 @@
+<div class="container">
+  <app-text-display [textInput]="textToDisplay"/>
+  <div class="separator"></div>
+  <app-onscreen-keyboard (charKey)="addChar($event)" (backspaceKey)="backspace()" (confirm)="confirm()"/>
+</div>

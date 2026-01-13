@@ -1,0 +1,21 @@
+<div class="mappingList">
+  @for (button of getComboButtons(); track $index) {
+    @if ($index >= selectStart && $index <= selectEnd) {
+      @if (! $first) {
+        <div class="separator"></div>
+      }
+      <div [class]="'mappingTileContentContainer'" [class.selected]="selected == $index">
+        <kbd class="mappingName">{{button}}</kbd>
+      </div>
+    }
+  }
+  @if (selectEnd >= getComboButtons().length) {
+    <div [class]="`mappingTileContentContainer`" [class.selected]="selected == getComboButtons().length">
+      <svg viewBox="0 0 100 100" role="img" preserveAspectRatio="xMidYMid">
+        <circle r="50" cx="50" cy="50" stroke="white" stroke-width="3" stroke-dasharray="10 10"></circle>
+        <line x1="50" x2="50" y1="25" y2="75" stroke-width="5" stroke="white"></line>
+        <line y1="50" y2="50" x1="25" x2="75" stroke-width="5" stroke="white"></line>
+      </svg>
+    </div>
+  }
+</div>

@@ -1,0 +1,11 @@
+@for (row of keymap; track $index; let row_idx = $index) {
+  <div class="keyRow">
+    @for (char of row; track $index) {
+      <div [class]="'key'" #key [style.--keywidth]="char.width">
+        <div class="keyContent" [class.selected]="selectedRow == row_idx && selectedColumn == $index">
+          <span class="keyLabel">{{capsState ? char.alt : char.key}}</span>
+        </div>
+      </div>
+    }
+  </div>
+}

@@ -1,0 +1,16 @@
+<div class="container">
+  <img class="logo" src="image/logo_small.png">
+  <div class="breadcrumbContainer">
+    @for (breadcrumb of breadcrumbs; track $index) {
+      <div [class]="{breadcrumb: true, firstCrumb: $first, lastCrumb: $last}" [style.z-index]="-$index">
+        <div class="breadcrumbBorder">
+          <div [class]="'breadcrumbContent'" [class.destructive]="breadcrumb.destructive">
+            <span>
+              {{breadcrumb.text}}
+            </span>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
